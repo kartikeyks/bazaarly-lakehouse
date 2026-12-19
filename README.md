@@ -67,3 +67,16 @@ Details, queries and charts are in `04_insights/`.
 - No Power BI dashboard was built; the brief lists notebooks, a data-quality report and a model diagram as deliverables. Insight charts are in Databricks.
 
 ## Repo structure
+```
+README.md
+00_docs/         BRD.md, decisions_log.md, issues_found.md, data_quality_report.pdf, data_model.png
+01_bronze/       01_bronze_load.ipynb
+02_profiling/    02_profiling.ipynb
+03_silver_gold/  03_silver_and_gold.ipynb, city_mapping.csv
+04_insights/     04_insights.ipynb, README.md
+```
+
+## How to run
+1. Upload the 10 CSVs to a Databricks volume (`workspace.bronze.raw_files`).
+2. Run the notebooks in order: `01_bronze`, `02_profiling`, `03_silver_and_gold`, `04_insights`.
+3. Gold reads from silver, so rerun gold whenever silver changes.
