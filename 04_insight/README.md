@@ -25,4 +25,17 @@ Four queries on the gold layer, each answering a business question from the BRD.
 ## Q4. How do seller tiers perform?
 - **Chart:** bar chart, `tier` against `gmv`
 - **Table:** `gold.fact_order_items` with the seller tier at the order date
--
+- **Result:**
+
+| Tier | GMV | Share | Item return rate |
+|---|---|---|---|
+| Bronze | Rs 53.8M | 47% | 2.96% |
+| Silver | Rs 45.3M | 39% | 3.19% |
+| Gold | Rs 16.3M | 14% | 2.96% |
+
+- **Action:** add return rate and ratings to the tier rules, because Gold sellers do not return less than Bronze.
+
+## Notes
+- Q4 return rates are at item level, so they are not comparable with an order-level return rate.
+- Delivery-based results exclude orders with missing or invalid delivery dates (left NULL in silver).
+- The link between October and a festive campaign is a hypothesis to test, not a proven cause.
